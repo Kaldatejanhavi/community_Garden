@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Community Garden — Grow Together</title>
+  <meta name="description" content="A small accessible website for a community garden: events, volunteering, and resources." />
+  <style>
+    :root{--accent:#2f8f4a;--muted:#666;--bg:#fbfdf9;--card:#ffffff}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#222;background:var(--bg);line-height:1.4}
+    a{color:var(--accent);text-decoration:none}
+    header{background:linear-gradient(90deg,#f4faf3 0%, #ffffff 100%);border-bottom:1px solid #e6eee4}
+    .wrap{max-width:1000px;margin:0 auto;padding:1rem}
+    .site-title{display:flex;align-items:center;gap:.75rem}
+    .logo{width:48px;height:48px;border-radius:8px;background:var(--accent);display:inline-grid;place-items:center;color:#fff;font-weight:700}
+    nav{margin-left:auto}
+    nav a{margin-left:1rem;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr;gap:1rem;padding:2rem 0;align-items:center}
+    .hero h1{margin:.2rem 0;font-size:clamp(1.6rem,3vw,2.4rem)}
+    .hero p{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    .card{background:var(--card);padding:1rem;border-radius:12px;box-shadow:0 2px 8px rgba(20,30,20,0.06)}
+    .events li{margin-bottom:.5rem}
+    .btn{display:inline-block;padding:.55rem .9rem;border-radius:10px;background:var(--accent);color:#fff;font-weight:700}
+    form label{display:block;font-size:.9rem;margin-top:.6rem}
+    input,textarea,select{width:100%;padding:.6rem;margin-top:.25rem;border:1px solid #dbe7d8;border-radius:8px}
+    footer{padding:2rem 0;color:var(--muted);font-size:.9rem}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+    /* responsive */
+    @media (max-width:800px){.grid{grid-template-columns:1fr}.site-title{gap:.5rem}.nav{display:none}}
+    /* focus-visible styles for accessibility */
+    :focus{outline:3px solid #cfead6;outline-offset:2px}
+  </style>
+</head>
+<body>
+  <header role="banner">
+    <div class="wrap" style="display:flex;align-items:center;gap:1rem;">
+      <div class="site-title" aria-hidden="false">
+        <div class="logo" aria-hidden="true">G</div>
+        <div>
+          <div style="font-weight:800">Community Garden</div>
+          <div style="font-size:.85rem;color:var(--muted)">Grow Together</div>
+        </div>
+      </div>
+      <nav role="navigation" aria-label="Main navigation" style="margin-left:auto;display:flex;align-items:center">
+        <a href="#about">About</a>
+        <a href="#events">Events</a>
+        <a href="#volunteer">Volunteer</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" role="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Welcome to the Community Garden — Plant, Learn, Connect</h1>
+        <p>We’re a neighbourhood-run green space where anyone can grow food, learn sustainable gardening, and volunteer. Accessible to all — wheelchair ramps, clear signage, and community workshops.</p>
+        <p><a class="btn" href="#volunteer">Join as Volunteer</a></p>
+      </div>
+      <div aria-hidden="false" style="min-height:160px;display:grid;place-items:center;">
+        <picture>
+          <source media="(min-width:600px)" srcset="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'%3E%3Crect width='100%25' height='100%25' fill='%232f8f4a'/%3E%3Ctext x='50%25' y='50%25' fill='white' font-size='24' text-anchor='middle' alignment-baseline='middle'%3ECommunity Garden%3C/text%3E%3C/svg%3E">
+          <img alt="Illustration: community garden beds and people planting" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect width='100%25' height='100%25' fill='%232f8f4a'/%3E%3Ctext x='50%25' y='50%25' fill='white' font-size='18' text-anchor='middle' alignment-baseline='middle'%3ECommunity Garden%3C/text%3E%3C/svg%3E" style="border-radius:8px;max-width:100%">
+        </picture>
+      </div>
+    </section>
+
+    <section id="about" class="grid" aria-labelledby="about-title">
+      <div class="card">
+        <h2 id="about-title">About Us</h2>
+        <p>We provide garden plots, tools, and seasonal workshops. Everyone is welcome — no experience required. Our mission is to build a greener, healthier neighborhood and pass on gardening skills.</p>
+        <ul>
+          <li>Open hours: Tue–Sun, 8am–6pm</li>
+          <li>Accessibility: paved paths, raised beds at varied heights</li>
+          <li>Free seed library and tool bank</li>
+        </ul>
+      </div>
+
+      <aside class="card" aria-labelledby="quick-links">
+        <h3 id="quick-links">Quick Links</h3>
+        <ul>
+          <li><a href="#events">Upcoming events</a></li>
+          <li><a href="#volunteer">Volunteer</a></li>
+          <li><a href="#contact">Get in touch</a></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="events" class="wrap" aria-labelledby="events-title" style="padding-top:1rem;">
+      <h2 id="events-title">Upcoming Events</h2>
+      <div class="grid">
+        <div class="card">
+          <h4>Community Planting Day — Sat, Oct 25</h4>
+          <p>Help plant seasonal vegetables. All tools provided. Bring a water bottle and sun protection.</p>
+          <p><strong>Time:</strong> 9:00 AM — 12:00 PM</p>
+          <button class="btn" onclick="rsvp('Community Planting Day')">RSVP</button>
+        </div>
+
+        <div class="card">
+          <h4>Beginner Compost Workshop — Wed, Nov 5</h4>
+          <p>Learn how to compost at home and reduce food waste.</p>
+          <p><strong>Time:</strong> 5:30 PM — 7:00 PM</p>
+          <button class="btn" onclick="rsvp('Compost Workshop')">RSVP</button>
+        </div>
+      </div>
+
+      <div aria-live="polite" id="rsvp-msg" style="margin-top:1rem"></div>
+    </section>
+
+    <section id="volunteer" class="wrap" aria-labelledby="volunteer-title" style="padding-top:1rem;">
+      <h2 id="volunteer-title">Volunteer & Join</h2>
+      <div class="grid">
+        <div class="card">
+          <p>Volunteer roles: garden stewardship, workshop assistant, event organizer. We welcome students, seniors, and families.</p>
+          <form id="vol-form" onsubmit="handleVolunteer(event)">
+            <label for="name">Full name</label>
+            <input id="name" name="name" required aria-required="true">
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required aria-required="true">
+
+            <label for="role">Preferred role</label>
+            <select id="role" name="role">
+              <option>Garden Steward</option>
+              <option>Workshop Helper</option>
+              <option>Events</option>
+              <option>Tool Library</option>
+            </select>
+
+            <label for="notes">Anything to tell us? (access needs, availability)</label>
+            <textarea id="notes" name="notes" rows="4"></textarea>
+
+            <button type="submit" class="btn" style="margin-top:.75rem">Sign Up</button>
+            <div id="vol-msg" role="status" aria-live="polite" style="margin-top:.5rem;color:var(--muted)"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Volunteer Guidelines</h3>
+          <ol>
+            <li>Be respectful of shared tools and plots.</li>
+            <li>Follow safety guidance during events.</li>
+            <li>Report accessibility issues to the coordinator.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap" aria-labelledby="contact-title" style="padding-top:1rem;">
+      <h2 id="contact-title">Contact</h2>
+      <div class="card">
+        <p>Questions? Reach out to our coordinator:</p>
+        <p><strong>Email:</strong> <a href="mailto:coordinator@communitygarden.org">coordinator@communitygarden.org</a></p>
+        <p><strong>Address:</strong> 123 Green Lane, YourTown</p>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <div style="color:var(--muted)">© Community Garden — Open source template</div>
+      <div>
+        <a href="#" onclick="showAccessibility()">Accessibility</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function rsvp(eventName){
+      const msg = document.getElementById('rsvp-msg');
+      msg.textContent = `Thanks — you've indicated interest in: ${eventName}. We will email details.`;
+      // In a real site you'd POST to a server. This is client-only.
+      msg.focus();
+    }
+
+    function handleVolunteer(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const volMsg = document.getElementById('vol-msg');
+      volMsg.textContent = `Thanks, ${name}! We sent a confirmation to ${email} (demo).`;
+      // Placeholder: real implementation should send data to a backend.
+      e.target.reset();
+    }
+
+    function showAccessibility(){
+      alert('This site includes: keyboard focus styles, ARIA labels, clear headings, and high-contrast buttons.\nTo improve further, add alt text for images and run an accessibility audit (axe).');
+    }
+
+    // Small enhancement: keyboard shortcut to focus volunteer form (v key)
+    document.addEventListener('keydown', (ev)=>{
+      if(ev.key.toLowerCase()==='v' && !ev.metaKey && !ev.ctrlKey){
+        ev.preventDefault();
+        const el = document.getElementById('name');
+        if(el) el.focus();
+      }
+    });
+  </script>
+</body>
+</html>
